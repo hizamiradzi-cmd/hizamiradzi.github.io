@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hizami Radzi — Digital Marketing Specialist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface2: #f0f0f2;
+      --text: #1d1d1f;
+      --subtle: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --border: #d2d2d7;
+      --nav-bg: rgba(245,245,247,0.75);
+      --radius: 18px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface2: #2c2c2e;
+      --text: #f5f5f7;
+      --subtle: #98989d;
+      --accent: #2997ff;
+      --accent-hover: #3aa3ff;
+      --border: #3a3a3c;
+      --nav-bg: rgba(0,0,0,0.75);
+      --shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    nav .nav-inner {
+      max-width: 960px; margin: 0 auto; padding: 0 24px;
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+    }
+    nav .logo { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); text-decoration: none; }
+    nav .nav-right { display: flex; align-items: center; gap: 24px; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav ul a { font-size: 14px; color: var(--subtle); text-decoration: none; transition: color 0.2s; }
+    nav ul a:hover { color: var(--text); }
+    .theme-toggle {
+      width: 52px; height: 28px; border-radius: 999px;
+      background: var(--surface2); border: 1px solid var(--border);
+      cursor: pointer; position: relative; transition: background 0.3s, border-color 0.3s;
+      flex-shrink: 0; display: flex; align-items: center; padding: 0 4px;
+    }
+    .theme-toggle .knob {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; transform: translateX(0);
+    }
+    [data-theme="dark"] .theme-toggle .knob { transform: translateX(24px); }
+
+    /* ── LAYOUT ── */
+    .section-wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 100px 0 80px; }
+    section:first-of-type { padding-top: 0; }
+
+    /* ── HERO ── */
+    .hero-section { padding-top: 120px; padding-bottom: 80px; }
+    .hero {
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 24px;
+    }
+    .avatar-wrap { position: relative; width: 110px; height: 110px; }
+    .avatar-wrap .avatar-placeholder {
+      width: 110px; height: 110px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0071e3 0%, #34aadc 100%);
+      font-size: 40px; font-weight: 700; color: #fff; letter-spacing: -2px;
+    }
+    .avatar-wrap img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+    .avatar-ring {
+      position: absolute; inset: -4px; border-radius: 50%;
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, #0071e3, #34aadc) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out; mask-composite: exclude;
+    }
+    .hero-eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5.5vw, 60px); font-weight: 700;
+      letter-spacing: -1.5px; line-height: 1.05;
+    }
+    .hero .tagline {
+      font-size: clamp(17px, 2.2vw, 20px); color: var(--subtle);
+      max-width: 560px; font-weight: 400; letter-spacing: -0.2px;
+    }
+    .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 14px;
+      font-size: 13px; color: var(--subtle); font-weight: 500;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 24px; border-radius: 980px; font-size: 15px;
+      font-weight: 500; text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.2s ease; font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+      transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-secondary:hover { background: var(--surface2); transform: translateY(-1px); }
+
+    /* ── DIVIDER ── */
+    .divider { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .divider hr { border: none; border-top: 1px solid var(--border); transition: border-color 0.3s; }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .section-header { margin-bottom: 48px; }
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -1px;
+    }
+    .section-header p { margin-top: 8px; color: var(--subtle); font-size: 17px; max-width: 500px; }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 20px;
+      text-align: center; transition: background 0.3s, border-color 0.3s;
+    }
+    .stat-card .stat-num {
+      font-size: clamp(28px, 3.5vw, 40px); font-weight: 700;
+      letter-spacing: -1px; color: var(--accent); line-height: 1.1;
+    }
+    .stat-card .stat-label {
+      margin-top: 6px; font-size: 13px; color: var(--subtle); font-weight: 500;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;
+    }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: all 0.25s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(0,113,227,0.35);
+      transform: translateY(-3px); box-shadow: var(--shadow);
+    }
+    [data-theme="dark"] .service-card:hover { border-color: rgba(41,151,255,0.4); }
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 14px;
+    }
+    .service-card h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 6px; }
+    .service-card p { font-size: 13px; color: var(--subtle); line-height: 1.5; }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+    }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: all 0.25s ease; position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,113,227,0.05) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    [data-theme="dark"] .project-card::before {
+      background: linear-gradient(135deg, rgba(41,151,255,0.08) 0%, transparent 60%);
+    }
+    .project-card:hover {
+      border-color: rgba(0,113,227,0.35);
+      transform: translateY(-4px); box-shadow: var(--shadow);
+    }
+    [data-theme="dark"] .project-card:hover { border-color: rgba(41,151,255,0.4); }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .project-card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
+    .project-card .project-desc { font-size: 14px; color: var(--subtle); line-height: 1.5; flex: 1; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      background: var(--surface2); border-radius: 6px; padding: 3px 8px;
+      font-size: 11px; font-weight: 500; color: var(--subtle); transition: background 0.3s;
+    }
+    .project-result {
+      background: var(--surface2); border-radius: 10px; padding: 10px 14px;
+      font-size: 12px; color: var(--subtle); transition: background 0.3s;
+    }
+    .project-result strong { color: var(--accent); font-weight: 600; }
+    .project-arrow {
+      font-size: 18px; color: var(--accent);
+      align-self: flex-end; margin-top: 4px; transition: transform 0.2s;
+    }
+    .project-card:hover .project-arrow { transform: translate(3px,-3px); }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+    }
+    .testi-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .testi-stars { color: #f5a623; font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+    .testi-card blockquote { font-size: 14px; line-height: 1.6; color: var(--subtle); font-style: italic; }
+    .testi-author { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+    .testi-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #0071e3, #34aadc);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .testi-name { font-size: 13px; font-weight: 600; }
+    .testi-role { font-size: 11px; color: var(--subtle); }
+
+    /* ── CONTACT ── */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      display: flex; align-items: center; gap: 14px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .contact-info-card .ci-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--surface2);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      flex-shrink: 0; transition: background 0.3s;
+    }
+    .contact-info-card .ci-label { font-size: 11px; color: var(--subtle); font-weight: 500; margin-bottom: 2px; }
+    .contact-info-card .ci-value { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); }
+    .contact-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 36px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 13px; font-weight: 500; color: var(--subtle); }
+    input, textarea, select {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; font-size: 15px;
+      font-family: inherit; color: var(--text); width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.3s;
+      outline: none; -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: var(--subtle); opacity: 0.6; }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+    }
+    [data-theme="dark"] input:focus,
+    [data-theme="dark"] textarea:focus { box-shadow: 0 0 0 3px rgba(41,151,255,0.2); }
+    textarea { resize: vertical; min-height: 110px; }
+    .form-success {
+      display: none; flex-direction: column;
+      align-items: center; text-align: center; gap: 12px; padding: 40px 0;
+    }
+    .form-success .success-icon {
+      width: 60px; height: 60px; background: #34c759; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: #fff;
+    }
+    .form-success h3 { font-size: 22px; font-weight: 600; }
+    .form-success p { color: var(--subtle); }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 40px 24px 32px; transition: border-color 0.3s; }
+    .footer-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .footer-live {
+      display: flex; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; transition: background 0.3s, border-color 0.3s;
+    }
+    .footer-live-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: var(--subtle); padding: 10px 18px;
+    }
+    .footer-live-item:not(:last-child) { border-right: 1px solid var(--border); }
+    .footer-live-item strong {
+      color: var(--text); font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-dot {
+      width: 6px; height: 6px; background: #34c759;
+      border-radius: 50%; animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(0.8); }
+    }
+    .footer-links { display: flex; gap: 4px; }
+    .footer-links a {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 14px; border-radius: 8px;
+      font-size: 13px; color: var(--subtle); text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .footer-links a:hover { background: var(--surface2); color: var(--text); }
+    .footer-copy { font-size: 12px; color: var(--subtle); opacity: 0.7; }
+
+    /* ── FADE-IN ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 24px 18px; }
+      nav ul { gap: 16px; }
+      .footer-live { flex-direction: column; border-radius: 18px; }
+      .footer-live-item { border-right: none !important; border-bottom: 1px solid var(--border); width: 100%; padding: 9px 14px; }
+      .footer-live-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 480px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Hizami Radzi</a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <div class="knob" id="themeKnob">☀️</div>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-section">
+  <div class="section-wrap">
+    <div class="hero fade-in">
+      <div class="avatar-wrap">
+        <!-- Replace with: <img src="avatar.jpg" alt="Hizami Radzi" /> -->
+        <div class="avatar-placeholder">HR</div>
+        <div class="avatar-ring"></div>
+      </div>
+
+      <p class="hero-eyebrow">Digital Marketing Specialist</p>
+      <h1>Hizami Radzi</h1>
+
+      <p class="tagline">
+        Freelance marketer sejak 2016. Dah bantu 30+ business owners jana jualan
+        melebihi RM9.5 juta melalui Meta Ads, strategi kandungan, dan perundingan pemasaran.
+      </p>
+
+      <div class="hero-chips">
+        <span class="chip">Meta Ads</span>
+        <span class="chip">TikTok &amp; Google Ads</span>
+        <span class="chip">Copywriting</span>
+        <span class="chip">Marketing Strategy</span>
+        <span class="chip">AI Tools</span>
+      </div>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"><hr /></div>
+
+<!-- STATS -->
+<section>
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <p class="section-label">By the numbers</p>
+      <h2>Track Record</h2>
+      <p>Hasil kerja yang boleh diukur, bukan sekadar janji.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-num">2017</div>
+        <div class="stat-label">Mula berkhidmat</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Jumlah klien dilayan</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">RM2.5M+</div>
+        <div class="stat-label">Total ads spend diuruskan</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">RM9.5M+</div>
+        <div class="stat-label">Total jualan dijana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr /></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <p class="section-label">What I offer</p>
+      <h2>Services</h2>
+      <p>Pilih pakej yang sesuai dengan keperluan bisnes anda.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#e8f0fe;">📢</div>
+        <h3>Meta Ads Management</h3>
+        <p>Setup, launch, monitor dan optimize kempen iklan Facebook &amp; Instagram dari A hingga Z dengan fokus pada ROI.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#fce8e6;">🎯</div>
+        <h3>TikTok &amp; Google Ads</h3>
+        <p>Kempen iklan merentasi platform TikTok dan Google untuk capai audience yang lebih luas dan pelbagai.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#e6f4ea;">✍️</div>
+        <h3>Copywriting</h3>
+        <p>Penulisan iklan dan konten yang menarik perhatian, membangkitkan emosi, dan mendorong tindakan beli.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#fef7e0;">📊</div>
+        <h3>Marketing Strategy</h3>
+        <p>Perancangan dan pelaksanaan strategi pemasaran menyeluruh — online dan offline — mengikut matlamat bisnes anda.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#f0e6fe;">🎓</div>
+        <h3>Marketing Coaching</h3>
+        <p>Bimbingan satu-satu atau berkumpulan dalam Facebook Ads, copywriting, dan strategi digital marketing.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon" style="background:#e6f9f1;">🤖</div>
+        <h3>AI-Powered Marketing</h3>
+        <p>Penggunaan tools AI terkini — ChatGPT, MidJourney, ElevenLab — untuk hasilkan konten berkualiti lebih cepat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr /></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <p class="section-label">Work</p>
+      <h2>Project Portfolio</h2>
+      <p>Beberapa klien utama dan hasil yang telah dicapai bersama.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#e8f0fe;">🛒</div>
+        <h3>Izeara International Sdn Bhd</h3>
+        <p class="project-desc">Pengurusan kempen Meta Ads untuk produk slimming (XBooster Serum). Shift sepenuhnya ke eCommerce sejak 2022 dengan pengurusan multi-kempen dan split testing mingguan.</p>
+        <div class="project-result">
+          Jualan 2022: <strong>RM1.83M</strong> · 2023: <strong>RM2.42M</strong> · ROAS min 2.5
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">eCommerce</span>
+          <span class="tag">Health</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#fce8e6;">✈️</div>
+        <h3>MKM Ticketing Travel &amp; Tours</h3>
+        <p class="project-desc">Head of Marketing &amp; Media sejak September 2023. Urus semua platform digital — Meta Ads, YouTube, TikTok, Google, dan offline media untuk pakej Umrah &amp; Haji.</p>
+        <div class="project-result">
+          Jemaah: <strong>2,500 → 7,500</strong> (3x growth) · Followers +<strong>100%</strong>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">Travel</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#e6f4ea;">💄</div>
+        <h3>Djelita Beauty Spa &amp; Saloon</h3>
+        <p class="project-desc">Pengurusan kempen Meta Ads untuk pakej rawatan kecantikan dan seri pengantin. Fokus pada engagement dan lead generation dengan kos efektif.</p>
+        <div class="project-result">
+          Reach: <strong>28,691</strong> · Engagement: <strong>2,799</strong>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Beauty</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#fef7e0;">👗</div>
+        <h3>Liyyan Couture</h3>
+        <p class="project-desc">Pengurusan iklan dan konten untuk jenama fesyen hijab. Capai reach yang tinggi dengan kos per lead yang sangat kompetitif merentasi platform Facebook.</p>
+        <div class="project-result">
+          Reach: <strong>60,730</strong> · Engagement: <strong>9,988</strong>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Fashion</span>
+          <span class="tag">Content</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#f0e6fe;">📦</div>
+        <h3>Baby Products — Health Niche</h3>
+        <p class="project-desc">Kempen lead generation untuk produk bayi dalam niche kesihatan. Hasilkan 174 leads dengan kos per lead yang sangat rendah.</p>
+        <div class="project-result">
+          Ads Spend: <strong>RM538</strong> · 174 leads · CPL: <strong>RM3.09</strong>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Health</span>
+          <span class="tag">Lead Gen</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-icon" style="background:#e6f9f1;">💄</div>
+        <h3>Cosmetics — Beauty Niche</h3>
+        <p class="project-desc">4 kempen selari untuk jenama kosmetik. Hasilkan 475 leads dengan kos per lead di bawah RM3 — antara hasil terbaik dalam portfolio.</p>
+        <div class="project-result">
+          Ads Spend: <strong>RM1,186</strong> · 475 leads · CPL: <strong>RM2.49</strong>
+        </div>
+        <div class="project-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Beauty</span>
+          <span class="tag">Lead Gen</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr /></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <p class="section-label">Social proof</p>
+      <h2>What Clients Say</h2>
+      <p>Kata-kata dari klien yang telah bekerja bersama Hizami.</p>
+    </div>
+    <div class="testi-grid">
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Servis sangat baik dan trusted."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">IR</div>
+          <div>
+            <div class="testi-name">Izzati Radzi</div>
+            <div class="testi-role">Klien</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Servis terbaik.. sangat membantu."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">AA</div>
+          <div>
+            <div class="testi-name">Abu Ammar Al-Mahmudi</div>
+            <div class="testi-role">Penulis &amp; Usahawan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Servis sgt2 rekomended! Leads menderu masuk... proceed servis tak sampai 24 jam leads terus masuk. Jem terus team sale nk reply!"</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">MA</div>
+          <div>
+            <div class="testi-name">Mohd Abdurrahman Mohd Idris</div>
+            <div class="testi-role">Pengusaha</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Servis fbads terbaik... tak perlu risau pasal iklan kelaut lg sbb dah jumpa ahlinya yg pakar... sangat rekomen."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">SS</div>
+          <div>
+            <div class="testi-name">Shahrulnizam Sabar</div>
+            <div class="testi-role">Pengusaha</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"><hr /></div>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom: 120px;">
+  <div class="section-wrap">
+    <div class="section-header fade-in">
+      <p class="section-label">Let's work together</p>
+      <h2>Get in Touch</h2>
+      <p>Berminat untuk bekerjasama? Hubungi saya terus.</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- Contact info -->
+      <div class="contact-info fade-in">
+        <a href="tel:+60199938687" class="contact-info-card">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Phone / WhatsApp</div>
+            <div class="ci-value">+6019 993 8687</div>
+          </div>
+        </a>
+        <a href="mailto:hizamiradzi@gmail.com" class="contact-info-card">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">hizamiradzi@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/hizami-radzi-7179a4b7" target="_blank" rel="noopener" class="contact-info-card">
+          <div class="ci-icon">💼</div>
+          <div>
+            <div class="ci-label">LinkedIn</div>
+            <div class="ci-value">linkedin.com/in/hizami-radzi</div>
+          </div>
+        </a>
+        <div class="contact-info-card">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-value">Puncak Alam, Selangor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-wrap fade-in">
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <h3>Mesej dihantar!</h3>
+          <p>Terima kasih. Saya akan balas secepat mungkin.</p>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Nama pertama</label>
+              <input type="text" id="fname" name="fname" placeholder="Ali" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Nama akhir</label>
+              <input type="text" id="lname" name="lname" placeholder="Hassan" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="ali@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service yang diminati</label>
+            <select id="service" name="service">
+              <option value="">Pilih service...</option>
+              <option>Meta Ads Management</option>
+              <option>TikTok &amp; Google Ads</option>
+              <option>Copywriting</option>
+              <option>Marketing Strategy</option>
+              <option>Marketing Coaching</option>
+              <option>AI-Powered Marketing</option>
+              <option>Lain-lain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Mesej</label>
+            <textarea id="message" name="message" placeholder="Ceritakan tentang bisnes dan keperluan anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Hantar Mesej
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-live">
+      <div class="footer-live-item">
+        <span class="live-dot"></span>
+        <span>🕐</span>
+        <strong id="liveClock">--:--:--</strong>
+      </div>
+      <div class="footer-live-item">
+        <span>📅</span>
+        <strong id="liveDate">---</strong>
+      </div>
+      <div class="footer-live-item">
+        <span>📍</span>
+        <strong>Puncak Alam, Selangor</strong>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/hizami-radzi-7179a4b7" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.37 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://wa.me/60199938687" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:hizamiradzi@gmail.com">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email
+      </a>
+    </div>
+
+    <p class="footer-copy">© 2026 Hizami Radzi. Digital Marketing Specialist.</p>
+  </div>
+</footer>
+
+<script>
+  /* ── DARK / LIGHT MODE ── */
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('themeKnob');
+  const saved = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(saved || (prefersDark ? 'dark' : 'light'));
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next); localStorage.setItem('theme', next);
+  });
+  function setTheme(t) {
+    root.dataset.theme = t;
+    knob.textContent = t === 'dark' ? '🌙' : '☀️';
+  }
+
+  /* ── LIVE CLOCK (Malaysia UTC+8) ── */
+  function tick() {
+    const now = new Date();
+    const my = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur' }));
+    const h = String(my.getHours()).padStart(2,'0');
+    const m = String(my.getMinutes()).padStart(2,'0');
+    const s = String(my.getSeconds()).padStart(2,'0');
+    document.getElementById('liveClock').textContent = `${h}:${m}:${s}`;
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    document.getElementById('liveDate').textContent =
+      `${days[my.getDay()]}, ${my.getDate()} ${months[my.getMonth()]} ${my.getFullYear()}`;
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ── FADE-IN ── */
+  function revealInView() {
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 40) el.classList.add('visible');
+    });
+  }
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  requestAnimationFrame(() => { revealInView(); setTimeout(revealInView, 200); });
+
+  /* ── CONTACT FORM ── */
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Menghantar...'; btn.disabled = true;
+    setTimeout(() => {
+      this.style.display = 'none';
+      const s = document.getElementById('formSuccess');
+      s.style.display = 'flex';
+    }, 1000);
+  });
+</script>
+</body>
+</html>
